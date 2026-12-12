@@ -8,7 +8,7 @@
 const SITE_CONFIG = {
   BRAND_NAME: "STATIC FIRE 60",
   GUMROAD_URL: "",
-  EMAIL_FORM_ENDPOINT: "https://formsubmit.co/ajax/noam10.chen@gmail.com"
+  EMAIL_FORM_ENDPOINT: "https://formsubmit.co/ajax/106ae2265f5bef623b679fa186ea50b3"
 };
 
 /* STATIC FIRE 60 · Mission 00. Static site, no backend. */
