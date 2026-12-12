@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATIC FIRE 60 · Mission 00: First Launch</title>
+<meta name="description" content="Mission 00: ship your first working AI workflow in about 15 minutes. No code. Built for Claude Desktop. Independent product, not affiliated with Anthropic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6B2C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#" aria-label="STATIC FIRE 60 home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2.2" fill="#FF6B2C"/></svg>
+      <span class="brand-name">STATIC FIRE<span class="brand-num">60</span></span>
+    </a>
+    <div class="telemetry-strip">
+      <div class="tele"><span class="tele-k">MISSION</span><span class="tele-v">00</span></div>
+      <div class="tele"><span class="tele-k">CLOCK</span><span class="tele-v clock" id="missionClock">T-15:00</span></div>
+      <div class="tele hide-sm"><span class="tele-k">MET</span><span class="tele-v" id="met">00:00:00</span></div>
+      <div class="tele hide-sm"><span class="tele-k">STATUS</span><span class="tele-v"><span class="dot dot-cyan pulse"></span><span id="statusText">GO FOR PAYLOAD</span></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot dot-orange"></span>MISSION 00 · FIRST LAUNCH · FREE</p>
+      <h1>Ship your first <span class="accent" id="heroPayload">Client Proposal Engine</span> in 15 minutes.</h1>
+      <p class="lede">No code. No jargon. You assemble a pro-grade AI workflow, test it, and leave with a reusable blueprint for Claude Desktop.</p>
+    </div>
+    <dl class="hero-specs">
+      <div><dt>STAGES</dt><dd>4</dd></div>
+      <div><dt>EST. TIME</dt><dd>~15 MIN</dd></div>
+      <div><dt>CODE</dt><dd>ZERO</dd></div>
+      <div><dt>YOU KEEP</dt><dd>1 BLUEPRINT</dd></div>
+    </dl>
+  </section>
+
+  <nav class="rail" aria-label="Mission progress">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <ol class="rail-nodes">
+      <li class="node is-active" data-node="1"><span class="node-dot"></span><span class="node-t">T-15:00</span><span class="node-l">Payload</span></li>
+      <li class="node" data-node="2"><span class="node-dot"></span><span class="node-t">T-10:00</span><span class="node-l">Assemble</span></li>
+      <li class="node" data-node="3"><span class="node-dot"></span><span class="node-t">T-05:00</span><span class="node-l">Launch &amp; verify</span></li>
+      <li class="node" data-node="4"><span class="node-dot"></span><span class="node-t">LIFTOFF</span><span class="node-l">Complete</span></li>
+    </ol>
+  </nav>
+
+  <!-- STAGE 1 -->
+  <section class="stage is-visible" id="stage1" data-stage="1" aria-labelledby="s1h">
+    <header class="stage-head">
+      <span class="stage-tag">STAGE 01/04</span>
+      <h2 id="s1h"><span class="mono orange">T-15:00</span> · SELECT PAYLOAD</h2>
+      <p class="stage-sub">Pick the job your AI workflow will do, then give it real context. Short on time? Load a sample.</p>
+    </header>
+    <div class="payloads" role="radiogroup" aria-label="Choose a payload" id="payloadList"></div>
+    <div class="panel inputs-panel">
+      <div class="panel-bar">
+        <span class="mono small">PAYLOAD PARAMETERS</span>
+        <div class="presets" id="presetBtns"></div>
+      </div>
+      <div class="fields">
+        <label class="field"><span class="field-l" id="f1l">Business type</span><input id="f1" type="text" autocomplete="off"></label>
+        <label class="field field-wide"><span class="field-l" id="f2l">Client problem</span><textarea id="f2" rows="4"></textarea></label>
+        <label class="field"><span class="field-l" id="f3l">Target outcome</span><input id="f3" type="text" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <span class="hint mono" id="s1hint">Fill all 3 fields or load a sample.</span>
+      <button class="btn btn-primary" id="toStage2">Lock payload <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="stage" id="stage2" data-stage="2" aria-labelledby="s2h">
+    <header class="stage-head">
+      <span class="stage-tag">STAGE 02/04</span>
+      <h2 id="s2h"><span class="mono orange">T-10:00</span> · ASSEMBLE FLIGHT SYSTEM</h2>
+      <p class="stage-sub">Arm each system and watch your Master Prompt assemble live. Each block stops a specific kind of generic AI output.</p>
+    </header>
+    <div class="assemble">
+      <div class="blocks" id="blockList"></div>
+      <div class="panel prompt-panel">
+        <div class="panel-bar">
+          <span class="mono small">MASTER PROMPT · LIVE</span>
+          <span class="mono small integrity" id="integrity">SYSTEMS 0/4</span>
+        </div>
+        <pre class="prompt-view" id="promptView" aria-live="polite"></pre>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <button class="btn btn-ghost" data-back="1">← Back</button>
+      <span class="hint mono" id="s2hint"></span>
+      <button class="btn btn-primary" id="toStage3">Go for launch <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="stage" id="stage3" data-stage="3" aria-labelledby="s3h">
+    <header class="stage-head">
+      <span class="stage-tag">STAGE 03/04</span>
+      <h2 id="s3h"><span class="mono orange">T-05:00</span> · LAUNCH &amp; VERIFY</h2>
+      <p class="stage-sub">Copy your prompt, preview what it produces, and run the pre-flight checks.</p>
+    </header>
+    <div class="launch-grid">
+      <div class="panel">
+        <div class="panel-bar"><span class="mono small">01 · TRANSFER TO CLAUDE DESKTOP</span></div>
+        <div class="panel-body">
+          <button class="btn btn-primary btn-block" id="copyBtn"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy Master Prompt</button>
+          <p class="copy-status mono" id="copyStatus" aria-live="polite">AWAITING TRANSFER</p>
+          <ol class="steps">
+            <li><b>Open Claude Desktop</b> and start a new chat.</li>
+            <li><b>Paste</b> the prompt (Ctrl+V or Cmd+V) and press Enter.</li>
+            <li><b>Review</b> anything marked [CONFIRM], answer its questions, and ask for one revision if needed.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="panel sim-panel">
+        <div class="panel-bar">
+          <span class="mono small">02 · TELEMETRY SIMULATION</span>
+          <button class="btn btn-cyan btn-sm" id="simBtn">Run telemetry simulation</button>
+        </div>
+        <pre class="sim-view" id="simView"><span class="muted">// Preview the structure your prompt will produce, built from your inputs.
+// Press RUN to stream it.</span></pre>
+        <p class="sim-note">Simulated preview of the output structure, generated in your browser. Real Claude output will be richer and will vary.</p>
+      </div>
+      <div class="panel checklist-panel">
+        <div class="panel-bar"><span class="mono small">03 · PRE-FLIGHT VERIFICATION</span><span class="mono small" id="checkCount">0/3</span></div>
+        <div class="panel-body">
+          <label class="check"><input type="checkbox" class="pf"><span class="box"></span><span>Master Prompt copied (or saved for later)</span></label>
+          <label class="check"><input type="checkbox" class="pf"><span class="box"></span><span>I reviewed the simulated output structure</span></label>
+          <label class="check"><input type="checkbox" class="pf"><span class="box"></span><span>I know where it goes: new chat in Claude Desktop, paste, send</span></label>
+          <button class="btn btn-launch btn-block" id="liftoffBtn" disabled>
+            <span class="launch-label">LIFTOFF LOCKED</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <button class="btn btn-ghost" data-back="2">← Back</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="stage" id="stage4" data-stage="4" aria-labelledby="s4h">
+    <header class="stage-head">
+      <span class="stage-tag tag-go">STAGE 04/04 · COMPLETE</span>
+      <h2 id="s4h"><span class="mono cyan">T-00:00</span> · LIFTOFF. MISSION 00 COMPLETE.</h2>
+    </header>
+    <div class="liftoff-grid">
+      <div class="panel patch-panel">
+        <div class="patch-wrap" id="patchWrap"></div>
+        <div class="patch-copy">
+          <p class="mono small cyan">FIRST LAUNCH VERIFIED</p>
+          <h3 id="patchTitle">Client Proposal Engine is go.</h3>
+          <p>Your blueprint holds the Master Prompt, your inputs, and reuse instructions.</p>
+          <button class="btn btn-ghost-cyan" id="downloadBtn"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Download blueprint (.md)</button>
+        </div>
+      </div>
+      <div class="panel offer" id="offer">
+        <div class="offer-top">
+          <span class="badge-orange mono">FOUNDING 20 · LAUNCH ACCESS</span>
+          <div class="price"><span class="price-now">$79</span><span class="price-was">Regular $129</span></div>
+          <p class="offer-lede">Instant access to Missions 01 to 03 today. Missions 04 to 10 drop every two weeks, included.</p>
+        </div>
+        <ul class="offer-list">
+          <li><b>Today:</b> Missions 01 to 03 (Proposal Engine, Ops Command Center, Content Factory)</li>
+          <li><b>Rolling:</b> Missions 04 to 10, one new mission every two weeks, at no extra cost</li>
+          <li>Every guide, prompt and checklist is yours to keep</li>
+          <li>14-day full refund. No questions.</li>
+        </ul>
+        <a href="#gumroad-checkout" class="btn btn-primary btn-block" id="gumroad-checkout">Claim launch access · $79</a>
+        <p class="fine">One-time payment. Founding price for the first 20 members, then $129. Secure checkout via Gumroad.</p>
+      </div>
+      <div class="panel email-panel">
+        <div class="panel-bar"><span class="mono small">MISSION 01 BRIEFING</span><span class="proto-tag mono" id="protoTag">PROTOTYPE</span></div>
+        <form class="panel-body" id="emailForm" novalidate>
+          <p>Get the Mission 01 briefing and an alert when each new mission drops.</p>
+          <div class="email-row">
+            <input type="email" id="email" placeholder="you@company.com" aria-label="Email address" required>
+            <button class="btn btn-cyan" type="submit">Send briefing</button>
+          </div>
+          <p class="fine mono" id="emailStatus">Prototype only: nothing is sent or stored on a server.</p>
+        </form>
+      </div>
+      <div class="panel manifest-panel">
+        <div class="panel-bar"><span class="mono small">FLIGHT MANIFEST · MISSIONS 01 TO 10</span><span class="mono small muted">01 TO 03 LIVE · 04 TO 10 BI-WEEKLY</span></div>
+        <ol class="manifest" id="manifest"></ol>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <button class="btn btn-ghost" id="restartBtn">↺ Fly another payload</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="mono">STATIC FIRE 60</span>
+    <span>Built for Claude Desktop · Independent product, not affiliated with Anthropic.</span>
+  </div>
+</footer>
+
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="mh" hidden>
+  <div class="modal-card">
+    <p class="mono small orange">PROTOTYPE · CHECKOUT NOT CONNECTED</p>
+    <h3 id="mh">Gumroad checkout goes here</h3>
+    <p>In the live version this button opens a Gumroad checkout for <b>STATIC FIRE 60 · Founding 20 Launch Access</b> at $79 (first 20 members, then $129): Missions 01 to 03 instantly, Missions 04 to 10 every two weeks, 14-day full refund.</p>
+    <p class="fine">No payment was taken. No data left your browser.</p>
+    <button class="btn btn-primary" id="closeModal">Close</button>
+  </div>
+</div>
+
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
