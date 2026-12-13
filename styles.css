@@ -253,3 +253,29 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .modal-card .fine{text-align:left}
 @media (max-width:640px){.presets .muted{flex-basis:100%}}
+
+/* Conversion upgrades: hero CTA, next-step card, proof block, buy section */
+.hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.link-quiet{color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.link-quiet:hover{color:var(--text)}
+.next-card{padding:22px;border-color:rgba(255,107,44,.45);box-shadow:0 0 0 1px rgba(255,107,44,.12),0 20px 50px -20px rgba(255,107,44,.25);display:flex;flex-direction:column;justify-content:center}
+.next-card h3{font-family:var(--display);font-size:24px;line-height:1.2;margin:12px 0 8px}
+.next-sub{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+.refund{font-size:12px;letter-spacing:.04em;color:var(--green);margin:10px 0 0;text-align:center}
+.price-save{font-size:11px;letter-spacing:.12em;color:var(--green);border:1px solid rgba(52,211,153,.45);border-radius:4px;padding:2px 7px}
+.email-panel{grid-column:1/-1}
+.buy-section{margin:34px 0 10px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proof-card{display:flex;flex-direction:column}
+.proof-before{border-color:var(--line2)}
+.proof-after{border-color:rgba(56,189,248,.45);box-shadow:0 0 0 1px rgba(56,189,248,.1)}
+.proof-pre{margin:0;padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--muted);flex:1}
+.proof-after .proof-pre{color:var(--text)}
+.proof-pre b{color:var(--cyan);font-weight:600}
+.proof-pre .cf{color:var(--amber)}
+#buy .offer{max-width:640px;margin:0 auto;grid-row:auto}
+@media (max-width:760px){.proof-grid{grid-template-columns:1fr}.next-card h3{font-size:21px}}
+
+/* Positioning line */
+.authority-line{max-width:760px;margin:40px auto 0;text-align:center;color:var(--text);font-family:var(--display);font-size:19px;line-height:1.4}
+.offer-lede b{font-weight:600}
