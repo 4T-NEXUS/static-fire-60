@@ -1,9 +1,9 @@
 /* ============================================================
    SITE CONFIG · the only block to edit at go-live.
    GUMROAD_URL: paste the Gumroad product link (e.g. https://NAME.gumroad.com/l/static-fire-60).
-                Empty = checkout button shows the prototype modal.
+                The buy links are also hardcoded in index.html, so they work even before this script runs.
    EMAIL_FORM_ENDPOINT: paste FormSubmit (https://formsubmit.co/ajax/YOUR_EMAIL) or Formspree (https://formspree.io/f/XXXXXXX).
-                Empty = email form stays in local prototype mode, nothing is sent.
+                Empty = email form shows a friendly unavailable message.
    ============================================================ */
 const SITE_CONFIG = {
   BRAND_NAME: "STATIC FIRE 60",
@@ -81,8 +81,8 @@ const SITE_CONFIG = {
     ["Your Ops Stack", "Chain your missions into one repeatable weekly system."]
   ];
 
-  var STAGE_CLOCK = { 1: "T-15:00", 2: "T-10:00", 3: "T-05:00", 4: "T-00:00" };
-  var STAGE_STATUS = { 1: "GO FOR PAYLOAD", 2: "ASSEMBLING", 3: "PRE-FLIGHT", 4: "LIFTOFF" };
+  var STAGE_CLOCK = { 1: "15:00", 2: "10:00", 3: "05:00", 4: "DONE" };
+  var STAGE_STATUS = { 1: "READY", 2: "BUILDING", 3: "TESTING", 4: "DONE" };
 
   var state = {
     stage: 1, payload: 0, inputs: ["", "", ""],
@@ -117,7 +117,7 @@ const SITE_CONFIG = {
       b.addEventListener("click", function () { loadPreset(+b.dataset.k); });
     });
     if (changed) { state.inputs = ["", "", ""]; syncInputs(); state.simDone = false; }
-    $("#heroPayload").textContent = p.name;
+    var hp = $("#heroPayload"); if (hp) hp.textContent = p.name;
     validate1();
   }
   function loadPreset(k) {
@@ -130,7 +130,7 @@ const SITE_CONFIG = {
   function validate1() {
     readInputs();
     var ok = state.inputs.every(function (v) { return v.length > 1; });
-    $("#s1hint").textContent = ok ? "PAYLOAD READY · GO" : "Fill all 3 fields or load a sample.";
+    $("#s1hint").textContent = ok ? "READY · CONTINUE" : "Fill all 3 fields or load a sample.";
     $("#s1hint").classList.toggle("ok-text", ok);
     return ok;
   }
@@ -139,7 +139,7 @@ const SITE_CONFIG = {
   function promptParts() {
     var p = PAYLOADS[state.payload], v = state.inputs;
     var parts = [];
-    parts.push({ k: "brief", label: "MISSION BRIEF", text:
+    parts.push({ k: "brief", label: "YOUR NOTES", text:
       "TASK: " + p.task + "\n\nMy business: " + (v[0] || "[business type]") +
       "\n" + p.labels[1].replace(/ \(.*\)/, "") + " (raw notes):\n" + (v[1] || "[notes]") +
       "\nTarget outcome: " + (v[2] || "[target outcome]") });
@@ -163,7 +163,7 @@ const SITE_CONFIG = {
   function renderBlocks() {
     $("#blockList").innerHTML = BLOCKS.map(function (b) {
       return '<button type="button" class="block" data-c="' + b.c + '" data-id="' + b.id + '" aria-pressed="' + state.blocks[b.id] + '">' +
-        '<span><span class="block-name">' + b.name + '</span><br><span class="block-state">' + (state.blocks[b.id] ? "ARMED" : "STANDBY") + '</span></span>' +
+        '<span><span class="block-name">' + b.name + '</span><br><span class="block-state">' + (state.blocks[b.id] ? "ON" : "OFF") + '</span></span>' +
         '<span class="switch" aria-hidden="true"></span>' +
         '<span class="block-why">' + esc(b.why) + '</span></button>';
     }).join("");
@@ -180,13 +180,13 @@ const SITE_CONFIG = {
     var html = parts.map(function (x) {
       return '<span class="seg seg-' + x.k + '"><span class="seg-label">' + x.label + '</span>' + esc(x.text) + '</span>';
     }).join("");
-    BLOCKS.forEach(function (b) { if (!state.blocks[b.id]) html += '<span class="seg-off">+ ' + b.name + ' · standby</span>'; });
+    BLOCKS.forEach(function (b) { if (!state.blocks[b.id]) html += '<span class="seg-off">+ ' + b.name + ' · off</span>'; });
     $("#promptView").innerHTML = html;
     var n = armedCount();
     var integ = $("#integrity");
-    integ.textContent = "SYSTEMS " + n + "/4" + (n === 4 ? " · NOMINAL" : "");
+    integ.textContent = "BLOCKS " + n + "/4" + (n === 4 ? " · ALL ON" : "");
     integ.classList.toggle("full", n === 4);
-    $("#s2hint").textContent = n === 4 ? "ALL SYSTEMS ARMED" : "Arm all 4 for best results (" + n + "/4)";
+    $("#s2hint").textContent = n === 4 ? "ALL 4 BLOCKS ON" : "Turn on all 4 for best results (" + n + "/4)";
     $("#s2hint").classList.toggle("ok-text", n === 4);
   }
 
@@ -195,8 +195,8 @@ const SITE_CONFIG = {
     var text = promptText();
     var done = function () {
       state.copied = true;
-      var s = $("#copyStatus"); s.textContent = "COPIED TO CLIPBOARD · " + text.length + " CHARS"; s.classList.add("ok");
-      toast("COPIED TO CLIPBOARD");
+      var s = $("#copyStatus"); s.textContent = "COPIED · " + text.length + " CHARS"; s.classList.add("ok");
+      toast("COPIED");
       var first = $$(".pf")[0]; if (first && !first.checked) { first.checked = true; updateChecks(); }
     };
     if (navigator.clipboard && window.isSecureContext) {
@@ -218,9 +218,9 @@ const SITE_CONFIG = {
   function simOutput() {
     var p = PAYLOADS[state.payload], v = state.inputs, B = state.blocks;
     var L = [];
-    L.push(["c", "// telemetry: payload " + p.code + " · systems armed " + armedCount() + "/4"]);
-    if (!B.out) L.push(["w", "// warning: STRUCTURED OUTPUT on standby. Real output will be less predictable."]);
-    if (!B.guard) L.push(["w", "// warning: GUARDRAILS on standby. Expect filler and guessed details."]);
+    L.push(["c", "// preview: job " + p.code + " · blocks on " + armedCount() + "/4"]);
+    if (!B.out) L.push(["w", "// warning: STRUCTURED OUTPUT is off. Real output will be less predictable."]);
+    if (!B.guard) L.push(["w", "// warning: GUARDRAILS is off. Expect filler and guessed details."]);
     L.push(["", ""]);
     var b = bullets(v[1], 3);
     if (p.id === "proposal") {
@@ -291,7 +291,7 @@ const SITE_CONFIG = {
       var cur = view.querySelector(".cursor"); if (cur) cur.remove();
       if (i >= lines.length) {
         clearInterval(simTimer); state.simDone = true;
-        $("#simBtn").textContent = "Re-run simulation";
+        $("#simBtn").textContent = "Run preview again";
         var second = $$(".pf")[1]; if (second && !second.checked) { second.checked = true; updateChecks(); }
         return;
       }
@@ -309,12 +309,12 @@ const SITE_CONFIG = {
     $("#checkCount").textContent = n + "/3";
     var btn = $("#liftoffBtn"), armed = n === 3;
     btn.disabled = !armed; btn.classList.toggle("is-armed", armed);
-    btn.querySelector(".launch-label").textContent = armed ? "INITIATE LIFTOFF" : "LIFTOFF LOCKED · " + n + "/3";
+    btn.querySelector(".launch-label").textContent = armed ? "FINISH MISSION 00" : "FINISH LOCKED · " + n + "/3";
   }
 
   /* ---------- Stage 4 ---------- */
   function patchSVG() {
-    return '<svg viewBox="0 0 200 200" role="img" aria-label="Mission 00 patch: First launch verified">' +
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="Mission 00 complete badge">' +
       '<defs><path id="arcTop" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="arcBot" d="M 21 100 A 79 79 0 0 0 179 100"/>' +
       '<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B2B"/><stop offset="1" stop-color="#0A0D14"/></linearGradient>' +
       '<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/></linearGradient></defs>' +
@@ -335,7 +335,7 @@ const SITE_CONFIG = {
   function renderManifest() {
     $("#manifest").innerHTML = MANIFEST.map(function (m, i) {
       var id = (i + 1 < 10 ? "0" : "") + (i + 1);
-      var st = m[2] === "live" ? '<span class="m-status m-live">LIVE</span>' : '<span class="m-status">BI-WEEKLY DROP</span>';
+      var st = m[2] === "live" ? '<span class="m-status m-live">LIVE</span>' : '<span class="m-status">2027 EXPANSION</span>';
       return '<li><span class="m-id">M-' + id + '</span><span class="m-name">' + esc(m[0]) + ' ' + st + '</span><span class="m-desc">' + esc(m[1]) + '</span></li>';
     }).join("");
   }
@@ -346,7 +346,7 @@ const SITE_CONFIG = {
       "## Mission 00: " + p.name,
       "",
       "Generated: " + d + "  ",
-      "Systems armed: " + armedCount() + "/4 (" + BLOCKS.filter(function (b) { return state.blocks[b.id]; }).map(function (b) { return b.name; }).join(", ") + ")",
+      "Blocks on: " + armedCount() + "/4 (" + BLOCKS.filter(function (b) { return state.blocks[b.id]; }).map(function (b) { return b.name; }).join(", ") + ")",
       "",
       "## Your inputs",
       "- **" + p.labels[0] + ":** " + v[0],
@@ -366,8 +366,8 @@ const SITE_CONFIG = {
       "3. Answer any [CONFIRM] items or questions, then ask for one revision if needed.",
       "",
       "## Reuse it every time",
-      "- Swap only the raw notes in the MISSION BRIEF; keep the other blocks as they are.",
-      "- Tip: create a Claude Project and paste everything except the MISSION BRIEF into its instructions. Then each new chat only needs fresh notes.",
+      "- Swap only the raw notes in YOUR NOTES; keep the other blocks as they are.",
+      "- Tip: create a Claude Project and paste everything except YOUR NOTES into its instructions. Then each new chat only needs fresh notes.",
       "",
       "---",
       SITE_CONFIG.BRAND_NAME + " · Built for Claude Desktop · Independent product, not affiliated with Anthropic."
@@ -393,15 +393,15 @@ const SITE_CONFIG = {
       nd.classList.toggle("is-done", k < n || n === 4);
     });
     $("#railFill").style.width = ((n - 1) / 3 * 100) + "%";
-    $("#missionClock").textContent = n === 4 ? "LIFTOFF" : STAGE_CLOCK[n];
+    $("#missionClock").textContent = STAGE_CLOCK[n];
     $("#missionClock").style.color = n === 4 ? "var(--cyan)" : "";
     $("#statusText").textContent = STAGE_STATUS[n];
     $("#hero").style.display = n === 4 ? "none" : "";
     if (n === 2) { renderBlocks(); renderPrompt(); }
-    if (n === 3) { $("#copyStatus").textContent = state.copied ? "COPIED TO CLIPBOARD" : "AWAITING TRANSFER"; updateChecks(); }
+    if (n === 3) { $("#copyStatus").textContent = state.copied ? "COPIED" : "NOT COPIED YET"; updateChecks(); }
     if (n === 4) {
       $("#patchWrap").innerHTML = patchSVG();
-      $("#patchTitle").textContent = PAYLOADS[state.payload].name + " is go.";
+      $("#patchTitle").textContent = PAYLOADS[state.payload].name + " is ready.";
     }
     var top = $(".rail").getBoundingClientRect().top + window.scrollY - 70;
     window.scrollTo({ top: n === 1 ? 0 : Math.max(0, top), behavior: "smooth" });
@@ -425,7 +425,7 @@ const SITE_CONFIG = {
     ["#f1", "#f2", "#f3"].forEach(function (s) { $(s).addEventListener("input", validate1); });
     $("#toStage2").addEventListener("click", function () {
       if (!validate1()) {
-        toast("LOADING SAMPLE PAYLOAD"); loadPreset(0);
+        toast("LOADING SAMPLE"); loadPreset(0);
       }
       go(2);
     });
@@ -436,35 +436,26 @@ const SITE_CONFIG = {
     $$(".pf").forEach(function (b) { b.addEventListener("change", updateChecks); });
     $("#liftoffBtn").addEventListener("click", function () { if (!this.disabled) go(4); });
     $("#downloadBtn").addEventListener("click", downloadBlueprint);
+    // Buy links are hardcoded in index.html. This only re-applies the configured URL, and never blocks a click.
     if (SITE_CONFIG.GUMROAD_URL) {
-      var co = $("#gumroad-checkout"); co.href = SITE_CONFIG.GUMROAD_URL; co.target = "_blank"; co.rel = "noopener";
-    } else {
-      $("#gumroad-checkout").addEventListener("click", function (e) { e.preventDefault(); $("#checkoutModal").hidden = false; $("#closeModal").focus(); });
+      $$("a.js-buy").forEach(function (el) { el.href = SITE_CONFIG.GUMROAD_URL; el.target = "_blank"; el.rel = "noopener"; });
     }
-    if (SITE_CONFIG.EMAIL_FORM_ENDPOINT) {
-      $("#protoTag").hidden = true;
-      $("#emailStatus").textContent = "No spam. Unsubscribe any time.";
-    }
-    $("#closeModal").addEventListener("click", function () { $("#checkoutModal").hidden = true; });
-    $("#checkoutModal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("#checkoutModal").hidden = true; });
     $("#emailForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var v = $("#email").value.trim(), st = $("#emailStatus");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { st.textContent = "Enter a valid email address."; st.style.color = "var(--amber)"; return; }
       if (!SITE_CONFIG.EMAIL_FORM_ENDPOINT) {
-        st.textContent = "Prototype: email captured locally only. Nothing was sent."; st.style.color = "var(--green)";
-        toast("BRIEFING REQUEST LOGGED (PROTOTYPE)");
+        st.textContent = "Email signup is unavailable right now. Please try again later."; st.style.color = "var(--amber)";
         return;
       }
       var ep = SITE_CONFIG.EMAIL_FORM_ENDPOINT, isFS = /formsubmit\.co/i.test(ep);
       var req = isFS
-        ? { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email: v, source: "mission-00", payload: PAYLOADS[state.payload].id, _subject: SITE_CONFIG.BRAND_NAME + " · Mission 00 Briefing Request", _template: "table" }) }
+        ? { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email: v, source: "mission-00", payload: PAYLOADS[state.payload].id, _subject: SITE_CONFIG.BRAND_NAME + " · Mission 00 Recap Request", _template: "table" }) }
         : (function () { var fd = new FormData(); fd.append("email", v); fd.append("source", "mission-00"); fd.append("payload", PAYLOADS[state.payload].id); return { method: "POST", body: fd, headers: { "Accept": "application/json" } }; })();
       st.textContent = "Sending..."; st.style.color = "var(--muted)";
       fetch(ep, req)
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
-        .then(function (d) { if (d && (d.success === false || d.success === "false")) throw new Error("rejected"); st.textContent = "Briefing on its way. Check your inbox."; st.style.color = "var(--green)"; toast("BRIEFING REQUEST SENT"); $("#email").value = ""; })
+        .then(function (d) { if (d && (d.success === false || d.success === "false")) throw new Error("rejected"); st.textContent = "Done. Check your inbox for your recap."; st.style.color = "var(--green)"; toast("EMAIL SENT"); $("#email").value = ""; })
         .catch(function () { st.textContent = "Could not send. Please try again in a minute."; st.style.color = "var(--amber)"; });
     });
     $("#restartBtn").addEventListener("click", function () {
@@ -472,7 +463,7 @@ const SITE_CONFIG = {
       state.copied = false; state.simDone = false;
       $$(".pf").forEach(function (b) { b.checked = false; });
       $("#copyStatus").classList.remove("ok");
-      $("#simView").innerHTML = '<span class="muted">// Press RUN to stream a preview.</span>';
+      $("#simView").innerHTML = '<span class="muted">// Press the button to stream a preview.</span>';
       go(1);
     });
     setInterval(tickMET, 1000);
