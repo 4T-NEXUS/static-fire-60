@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_CONFIG = {
   BRAND_NAME: "STATIC FIRE 60",
-  GUMROAD_URL: "",
+  GUMROAD_URL: "https://claudestepbystep.gumroad.com/l/static-fire-60",
   EMAIL_FORM_ENDPOINT: "https://formsubmit.co/ajax/106ae2265f5bef623b679fa186ea50b3"
 };
 
