@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Stop AI From Inventing Prices and Dates | STATIC FIRE 60</title>
+<meta name="description" content="A simple [CONFIRM] guardrail that makes ChatGPT, Claude and Gemini flag missing prices, dates and names instead of guessing. Copy and paste text.">
+<link rel="canonical" href="https://4t-nexus.github.io/static-fire-60/guides/stop-ai-inventing-prices-and-dates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="STATIC FIRE 60">
+<meta property="og:url" content="https://4t-nexus.github.io/static-fire-60/guides/stop-ai-inventing-prices-and-dates.html">
+<meta property="og:title" content="How to Stop AI From Inventing Prices and Dates">
+<meta property="og:description" content="A simple [CONFIRM] guardrail that makes ChatGPT, Claude and Gemini flag missing prices, dates and names instead of guessing. Copy and paste text.">
+<meta property="og:image" content="https://4t-nexus.github.io/static-fire-60/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Stop AI From Inventing Prices and Dates">
+<meta name="twitter:description" content="A simple [CONFIRM] guardrail that makes ChatGPT, Claude and Gemini flag missing prices, dates and names instead of guessing. Copy and paste text.">
+<meta name="twitter:image" content="https://4t-nexus.github.io/static-fire-60/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6B2C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Stop AI From Inventing Prices and Dates","description":"A simple [CONFIRM] guardrail that makes ChatGPT, Claude and Gemini flag missing prices, dates and names instead of guessing. Copy and paste text.","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://4t-nexus.github.io/static-fire-60/guides/stop-ai-inventing-prices-and-dates.html","image":"https://4t-nexus.github.io/static-fire-60/og-image.png","author":{"@type":"Organization","name":"STATIC FIRE 60"},"publisher":{"@type":"Organization","name":"STATIC FIRE 60"}}</script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" aria-label="STATIC FIRE 60 home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="2.2" fill="#FF6B2C"/></svg>
+      <span class="brand-name">STATIC FIRE<span class="brand-num">60</span></span>
+    </a>
+    <a class="btn btn-sm btn-ghost-cyan" href="../">Try Mission 00 free</a>
+  </div>
+</header>
+<main class="wrap">
+<article class="guide">
+  <p class="eyebrow">GUIDE · SAFE AI WRITING</p>
+  <h1>How to stop AI from inventing prices and dates</h1>
+  <p class="lede">AI writes smoothly even when it does not know the answer. For client work that is dangerous, because a made up price or deadline looks exactly like a real one. The fix is a short guardrail that forces the AI to mark every gap with [CONFIRM].</p>
+  <p class="works mono small">Works with ChatGPT, Claude and Gemini. Not affiliated with Anthropic, OpenAI or Google.</p>
+  
+<h2>Why AI invents details</h2>
+<p>A chat model is built to continue text in a plausible way. If your notes say "send the quote soon", it may write "send the quote by Friday" because that sounds natural. Nothing in the tool tells it that a date must come from you. You have to say so.</p>
+<h2>The guardrail</h2>
+<p>Add this block to any prompt that writes something a client will read.</p>
+<div class="prompt-box"><div class="prompt-head"><span class="mono small">COPY AND PASTE GUARDRAIL</span><button type="button" class="btn btn-sm btn-ghost-cyan copy-btn" data-target="p5a">Copy prompt</button></div><pre id="p5a">GUARDRAIL:
+Use only facts that appear in the material I gave you.
+Never invent a price, date, deadline, name, number or promise.
+If a price, date, name or number is missing, write [CONFIRM: what is missing] in its place.
+If you are unsure whether something was said, write [CONFIRM] and quote the nearest words.
+At the end, list every [CONFIRM] you wrote.</pre></div>
+<h2>Steps</h2>
+<ol><li>Put the guardrail at the top or the bottom of your prompt.</li><li>Run the prompt and read the draft.</li><li>Check the final list of CONFIRM items. This is your to do list for the client or for yourself.</li><li>Replace each one with a real fact. Never let the AI fill it in.</li><li>Search the text for the word CONFIRM one last time before you send.</li></ol>
+<h2>Before and after</h2>
+<p>This example is invented for illustration. The same notes were used with and without the guardrail.</p>
+<div class="ba"><div class="ba-col"><span class="mono small orange">BEFORE</span><pre>Notes: Client wants a brand refresh. We talked about a logo and a one page site. Price to discuss. Kickoff sometime next month.</pre></div><div class="ba-col"><span class="mono small cyan">AFTER</span><pre>Without the guardrail, a draft might say:
+"The brand refresh costs $4,500 and kicks off on the 12th."
+
+With the guardrail:
+"The brand refresh includes a logo and a one page site. Price: [CONFIRM: price]. Kickoff: [CONFIRM: date, notes say sometime next month]."
+
+CONFIRM LIST
+1. Price
+2. Kickoff date</pre></div></div>
+<p>The first version reads better and is wrong in ways nobody can see. The second version looks unfinished, which is the point. Those are the exact two facts you must decide.</p>
+<h2>A quick test for your own setup</h2>
+<p>Paste notes that deliberately leave out a price. Ask for a proposal with your guardrail. If the draft contains any number you did not provide, your prompt is not strict enough. Make the rule shorter and firmer, for example: "If it is not in my notes, it is [CONFIRM]."</p>
+<h2>Where to use it</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Facts to protect</th></tr></thead><tbody><tr><td>Proposals</td><td>Prices, scope, timeline</td></tr><tr><td>Meeting recaps</td><td>Owners, due dates, decisions</td></tr><tr><td>Follow up emails</td><td>Deadlines, promises, names</td></tr><tr><td>Weekly plans</td><td>Deadlines from the inbox</td></tr></tbody></table></div>
+<h2>Limits to remember</h2>
+<ul><li>The guardrail reduces guessing, it does not remove the need to read the draft.</li><li>Facts you pasted wrongly will still come back wrong. Check your source material.</li><li>For legal, tax or medical content, have a qualified person review the final text.</li></ul>
+
+  <aside class="cta-box" aria-label="Free Prompt Card">
+    <span class="badge-orange mono">FREE</span>
+    <h2>Get the free Prompt Card</h2>
+    <p>6 copy and paste prompts for consultants, freelancers and agency operators. Free, instant download.</p>
+    <a class="btn btn-primary" href="https://claudestepbystep.gumroad.com/l/prompt-card?ref=seo" target="_blank" rel="noopener">Get the free Prompt Card</a>
+    <p class="fine">Want the full workflows? <a href="https://claudestepbystep.gumroad.com/l/static-fire-60?ref=seo" target="_blank" rel="noopener">STATIC FIRE 60 · Core Workflow System</a> has 5 interactive Missions that run in your browser, with no code. Year End Offer: $39 until Dec 31, 2026 (regular $129), 14 day refund.</p>
+  </aside>
+  <h2>More guides</h2>
+  <ul class="guide-links"><li><a href="meeting-notes-to-action-list-ai.html">How to Turn Meeting Notes Into an Action List With AI</a></li><li><a href="ai-prompt-client-proposal-from-call-notes.html">AI Prompt to Write a Client Proposal From Call Notes</a></li><li><a href="ai-prompts-for-consultants.html">AI Prompts for Consultants: 5 for Weekly Work</a></li><li><a href="plan-your-week-from-messy-inbox-ai.html">How to Plan Your Week From a Messy Inbox With AI</a></li></ul>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="mono">STATIC FIRE 60</span>
+    <span>Works with ChatGPT, Claude and Gemini. Independent product. Not affiliated with Anthropic, OpenAI or Google.</span>
+  </div>
+</footer>
+<script src="guides.js"></script>
+</body>
+</html>
