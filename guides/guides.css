@@ -1,0 +1,30 @@
+.guide{max-width:780px;margin:0 auto;padding:34px 0 56px}
+.guide h1{font-size:34px;max-width:none}
+.guide h2{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em;margin:34px 0 10px}
+.guide p,.guide li{color:var(--text);font-size:16px;line-height:1.65}
+.guide ol,.guide ul{padding-left:22px;margin:10px 0}
+.guide li{margin:6px 0}
+.guide a{color:var(--cyan)}
+.guide .btn-primary,.guide .btn-primary:hover{color:#0b0d12;text-decoration:none}
+.guide .works{color:var(--dim);margin:14px 0 0}
+.prompt-box{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);margin:12px 0;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+.guide pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--text);overflow:auto}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ba-col{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:10px 12px;min-width:0}
+.ba-col pre{padding:8px 0 0;font-size:12.5px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+.guide table{border-collapse:collapse;width:100%;font-size:14.5px}
+.guide th,.guide td{border:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top}
+.guide th{background:var(--panel);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.cta-box{margin:40px 0 10px;padding:22px;border:1px solid var(--cyan);border-radius:var(--r);background:linear-gradient(180deg,rgba(56,189,248,.08),rgba(14,18,27,.9))}
+.cta-box h2{margin:10px 0 6px}
+.cta-box .fine{margin-top:14px;font-size:14px;color:var(--muted)}
+.guide-links{list-style:none;padding:0}
+.guide-links li{border-bottom:1px solid var(--line);padding:8px 0}
+.guides-home{margin:34px 0 10px}
+.guides-home h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 10px}
+.guides-home ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.guides-home a{display:block;border:1px solid var(--line2);border-radius:var(--r);padding:10px 12px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px}
+.guides-home a:hover{border-color:var(--cyan)}
+@media(max-width:720px){.ba{grid-template-columns:1fr}.guide h1{font-size:27px}}
