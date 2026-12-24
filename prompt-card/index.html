@@ -45,6 +45,7 @@
     <h1 id="cardTitle">The Prompt Card</h1>
     <p class="lede">6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 2-page PDF. No signup needed.</p>
     <a class="btn btn-primary btn-download" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v1/STATIC-FIRE-60-Prompt-Card.pdf">Download the free PDF</a>
+    <p class="guide-nudge"><a href="#inside">Want the full workflows these prompts come from? See what's inside the $39 guide</a></p>
     <p class="download-note">One tap. The 2-page PDF opens or saves on your phone. No email required.</p>
     <p class="email-optional">Want the next prompts by email? (optional) <a href="https://claudestepbystep.gumroad.com/subscribe" target="_blank" rel="noopener">Subscribe on Gumroad</a></p>
   </section>
@@ -62,12 +63,59 @@
     <p class="confirm-habit">Every prompt tells the AI to write [CONFIRM] instead of guessing a price, date or name. Search the answer for CONFIRM before you send anything.</p>
   </section>
 
-  <section class="card-section offer-block" aria-labelledby="offerH">
-    <span class="badge-orange mono">YEAR-END OFFER</span>
-    <h2 id="offerH">STATIC FIRE 60 · Core Workflow System</h2>
-    <p>Year-End Offer $39 instead of $129 until Dec 31, 2026. One-time payment. 14-day refund.</p>
-    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct" target="_blank" rel="noopener">Get the Core Workflow System · $39</a>
-    <p class="home-link"><a href="../">Back to the STATIC FIRE 60 homepage</a></p>
+  <section class="card-section offer-block" id="inside" aria-labelledby="offerH">
+    <h2 id="offerH">What's inside the $39 guide</h2>
+    <p>The free card gives you 6 single prompts. The guide turns them into 5 full working systems, one mission each.</p>
+    <ul class="inside-list">
+      <li><b>Mission 01 · Client Proposal &amp; Scope Engine:</b> paste messy call notes. Get a 3-option proposal, an "out of scope" list, a follow-up email and a reusable scope guardrail reply.</li>
+      <li><b>Mission 02 · Inbox &amp; Weekly Ops Command Center:</b> paste a week of emails, messages and notes. Get an action board with max 5 "do now" items, a risk radar, reply drafts and delegation briefs.</li>
+      <li><b>Mission 03 · Authority Content &amp; Lead Magnet Factory:</b> start from one real client win. Get your voice profile, 10 posts (LinkedIn and X versions), a posting calendar and a mini-guide of 900 to 1,400 words.</li>
+      <li><b>Mission 04 · Meeting-to-Action Pipeline:</b> paste a call transcript or rough notes. Get a decision log, an action list with owners and dates, a recap email, a brief for the next meeting and a running Meeting Ledger.</li>
+      <li><b>Mission 05 · Your Knowledge Copilot:</b> add your own price list, past proposals and terms. Get a private assistant that answers from your files, names the source file, and says "Not in your documents" instead of guessing.</li>
+      <li><b>00-START-HERE:</b> a 3-minute setup guide, the 4-stage flight plan and the 4 rules that keep every mission accurate.</li>
+    </ul>
+    <p><b>Every mission includes:</b> copy-paste system instructions, the prompts in order, a realistic messy sample input for a dry run, a pre-send checklist and a troubleshooting table.</p>
+    <p><b>Format:</b> instant download. 1 ZIP file with 6 text files (Markdown, opens on any computer or phone). About 10,000 words in total. Written playbooks, no videos. No code.</p>
+    <p><b>Year-End Offer:</b> $39 instead of $129 until Dec 31, 2026. One-time payment. 14-day refund.</p>
+    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct" target="_blank" rel="noopener">See what's inside the $39 guide</a>
+  </section>
+
+  <section class="card-section sample-block" id="sample" aria-labelledby="sampleH">
+    <h2 id="sampleH">Sample from the guide: Mission 01 · Client Proposal &amp; Scope Engine</h2>
+    <p><b>Who it's for:</b> consultants, freelancers and agency operators who write proposals after a discovery call or a client email thread.</p>
+    <p><b>What you get at the end:</b> 1 proposal draft with 3 price options, 1 "out of scope" list, 1 follow-up email, 1 reusable scope guardrail reply and 1 list of open questions. Every price or date you did not give is marked [CONFIRM], so nothing invented goes to a client.</p>
+    <p><b>How the mission runs:</b></p>
+    <ol class="sample-steps">
+      <li>Payload: gather your raw notes, your pricing reference and, if you have one, a past proposal.</li>
+      <li>Assemble: paste the System Instructions into a project once.</li>
+      <li>Launch: run Prompt A (Diagnose), then Prompt B (Proposal), then Prompt C (Follow-up).</li>
+      <li>Verify: resolve every [CONFIRM], run the checklist, edit by hand.</li>
+    </ol>
+    <p><b>The first prompt, as written in the guide:</b></p>
+    <div class="prompt-box">
+      <div class="prompt-head">
+        <span class="mono small">PROMPT A · DIAGNOSE</span>
+        <button type="button" class="btn btn-sm btn-ghost-cyan" id="copySample">Copy prompt</button>
+      </div>
+      <pre id="samplePrompt">Read my raw notes below. Do not write a proposal yet.
+
+Give me:
+1. The client's core problem in one sentence, using their words where possible.
+2. What they actually want to buy (the outcome) vs what they asked for (the deliverable).
+3. Hard constraints: deadlines, budget signals, stakeholders, must-keeps.
+4. Red flags or scope creep risks.
+5. Up to 5 questions I must answer before pricing. Mark the 2 most important.
+6. Which items from my pricing reference fit, with a suggested 3-tier structure (names only, prices as [CONFIRM] unless directly supported by the reference).
+
+RAW NOTES:
+"""
+[paste call notes, transcript or email thread here]
+"""</pre>
+    </div>
+    <p>The guide then tells you what to do next: answer the questions it asks, in the same chat, then run Prompt B to write the proposal.</p>
+    <p>The full mission continues inside the guide.</p>
+    <p>Year-End Offer: $39 instead of $129 until Dec 31, 2026.</p>
+    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct" target="_blank" rel="noopener">See what's inside the $39 guide</a>
   </section>
 </main>
 
@@ -77,5 +125,30 @@
     <span>Works with Claude and other AI chats. STATIC FIRE 60 is independent. Not affiliated with Anthropic.</span>
   </div>
 </footer>
+<script>
+(function () {
+  var btn = document.getElementById("copySample");
+  var pre = document.getElementById("samplePrompt");
+  if (!btn || !pre) return;
+  btn.addEventListener("click", function () {
+    var text = pre.textContent;
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+    }
+  });
+})();
+</script>
 </body>
 </html>
