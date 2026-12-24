@@ -13,7 +13,7 @@
 .prompt-list{margin:0;padding:0 0 0 22px}
 .prompt-list li{margin:0 0 10px;font-size:16px;line-height:1.45}
 .confirm-habit{margin:16px 0 0;color:var(--muted);font-size:15px}
-.offer-block,.sample-block{border:1px solid rgba(255,107,44,.45);border-radius:var(--r);padding:20px;background:linear-gradient(180deg,rgba(17,21,32,.92),rgba(14,18,27,.92));box-shadow:0 0 0 1px rgba(255,107,44,.12)}
+.offer-block,.sample-block{border:1px solid rgba(255,107,44,.45);border-radius:var(--r);padding:20px;background:linear-gradient(180deg,rgba(17,21,32,.92),rgba(14,18,27,.92));box-shadow:0 0 0 1px rgba(255,107,44,.12);scroll-margin-top:76px}
 .offer-block h2,.sample-block h2{margin:0 0 12px}
 .offer-block p,.sample-block p{margin:0 0 14px;color:var(--text);font-size:15.5px;line-height:1.55}
 .offer-block .btn,.sample-block .btn-primary{min-height:48px;white-space:normal}
