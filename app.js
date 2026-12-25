@@ -74,11 +74,11 @@ const SITE_CONFIG = {
     ["Authority Content Factory", "One client win into two weeks of human-sounding posts and a mini-guide.", "live"],
     ["Meeting-to-Action Pipeline", "Turn any call transcript into decisions, owners and follow-ups.", "live"],
     ["Your Knowledge Copilot", "Answer questions from your own docs using a Claude Project.", "live"],
-    ["Client Onboarding Kit", "Welcome email, intake form and kickoff agenda in one run."],
-    ["Market Recon Brief", "A clean competitor and market snapshot for any decision."],
-    ["SOP Writer", "Turn how you work into documented, repeatable procedures."],
-    ["Metrics Narrator", "Turn a spreadsheet export into a plain-English performance story."],
-    ["Your Ops Stack", "Chain your missions into one repeatable weekly system."]
+    ["Client Onboarding Kit", "Welcome email, intake form and kickoff agenda in one run.", "live"],
+    ["Market Recon Brief", "A clean competitor and market snapshot for any decision.", "live"],
+    ["SOP Writer", "Turn how you work into documented, repeatable procedures.", "live"],
+    ["Metrics Narrator", "Turn a spreadsheet export into a plain-English performance story.", "live"],
+    ["Your Ops Stack", "Chain your missions into one repeatable weekly system.", "live"]
   ];
 
   var STAGE_CLOCK = { 1: "15:00", 2: "10:00", 3: "05:00", 4: "DONE" };
