@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Prompt Card · STATIC FIRE 60</title>
+<style>
+  @page { size: letter; margin: 0.36in 0.46in 0.48in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #1a1d24; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  .page { page-break-after: always; position: relative; min-height: 9.72in; padding-bottom: 0.36in; }
+  .page:last-child { page-break-after: auto; }
+  .hero { background: #12141a; color: #fff; border-radius: 10px; padding: 12px 16px 12px 18px; border-left: 6px solid #ff6b2c; }
+  .kicker { color: #ff6b2c; font-size: 11px; letter-spacing: 0.16em; font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 26px; line-height: 1.1; margin: 0 0 4px; }
+  .sub { margin: 0; color: #d5d8e0; font-size: 12.5px; }
+  .howto { margin: 8px 0 8px; font-size: 11.5px; line-height: 1.38; }
+  .card { border: 1px solid #e4e7ee; border-radius: 10px; padding: 8px 10px 8px; margin: 0 0 7px; break-inside: avoid; page-break-inside: avoid; }
+  .card h2 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .num { width: 22px; height: 22px; border-radius: 50%; background: #ff6b2c; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; }
+  .mission { margin: 1px 0 5px 30px; color: #8a6a58; font-size: 11px; }
+  pre { margin: 0; background: #f4f6fa; border-radius: 8px; padding: 7px 10px; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; line-height: 1.34; white-space: pre-wrap; }
+  .legal { margin: 10px 0 0; color: #6b7280; font-size: 10px; line-height: 1.4; }
+  .next { position: absolute; left: 0; right: 0; bottom: 0; font-size: 12px; }
+  .next a { color: #c2410c; font-weight: 700; text-decoration: none; }
+  h2.page-title { font-size: 28px; margin: 8px 0 10px; }
+  .lead { font-size: 14px; line-height: 1.45; margin: 0 0 14px; }
+  ul.inside { margin: 0 0 14px; padding: 0 0 0 18px; }
+  ul.inside li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.4; }
+  .includes { font-size: 13.5px; line-height: 1.45; margin: 0 0 14px; }
+  .price { font-size: 15px; margin: 0 0 16px; }
+  .btn { display: inline-block; background: #ff6b2c; color: #140803; font-weight: 800; text-decoration: none; border-radius: 10px; padding: 14px 22px; font-size: 16px; }
+  .compat { margin: 16px 0 0; color: #6b7280; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="hero">
+    <p class="kicker">STATIC FIRE 60</p>
+    <h1>The Prompt Card</h1>
+    <p class="sub">6 copy-paste prompts for consultants, freelancers and agency operators. Paste, replace the [brackets], run.</p>
+  </header>
+  <p class="howto"><b>How to use:</b> open Claude Desktop (or any AI chat), start a new chat, paste a prompt, replace the text in [brackets] with your real notes. Every prompt tells the AI to write [CONFIRM] instead of guessing a price, date or name. Search the answer for CONFIRM before you send anything.</p>
+
+  <article class="card">
+    <h2><span class="num">1</span> Diagnose a client call before you price it</h2>
+    <p class="mission">Mission 01 · Proposal Engine</p>
+    <pre>Read my raw notes below. Do not write a proposal yet.
+Give me:
+1. The client's core problem in one sentence, in their words.
+2. What they want to buy (the outcome) vs what they asked for.
+3. Hard constraints: deadlines, budget signals, stakeholders.
+4. Red flags and scope creep risks.
+5. Up to 5 questions I must answer before pricing. Mark the 2 most important.
+Never invent a price, date or name. If it is not in my notes, write [CONFIRM: what is missing].
+
+RAW NOTES:
+[paste call notes here]</pre>
+  </article>
+
+  <article class="card">
+    <h2><span class="num">2</span> Turn a messy meeting into decisions and actions</h2>
+    <p class="mission">Mission 04 · Meeting-to-Action Pipeline</p>
+    <pre>Read the meeting record below. Do not write any email yet.
+Give me, in this order:
+1. SUMMARY: 3 sentences max.
+2. DECISIONS: each with the exact words that show it was agreed, and who agreed.
+3. ACTIONS: table with Action | Owner | Due | Quote that created it.
+4. OPEN QUESTIONS: who must answer, and by when.
+5. CONFLICTS AND GAPS: anything that sounds like a decision but is not.
+If an owner or date was not said, write [CONFIRM].
+
+RAW RECORD:
+[paste transcript or notes here]</pre>
+  </article>
+
+  <article class="card">
+    <h2><span class="num">3</span> Build your week from an inbox dump</h2>
+    <p class="mission">Mission 02 · Ops Command Center</p>
+    <pre>Here is this week's raw dump of emails, messages and notes. Build my Weekly Command Center.
+Output exactly:
+1. HEADLINE (2 sentences): the one thing that makes this week a success, and the biggest risk.
+2. ACTION BOARD (table): Action | Bucket (DO NOW, SCHEDULE, DELEGATE, REPLY ONLY) | Impact | Due | Effort | Source.
+3. RISK RADAR (max 5 bullets).
+4. DROPPED items, 5-word reasons.
+Only use facts in the dump. Tag every unclear deadline [CONFIRM].
+
+RAW DUMP:
+[paste here]</pre>
+  </article>
+
+  <p class="next"><a href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=pdf&amp;utm_medium=card&amp;utm_campaign=card-next-step">Next step: the full STATIC FIRE 60 guide, $39 until Dec 31 →</a></p>
+</section>
+
+<section class="page">
+  <article class="card">
+    <h2><span class="num">4</span> Follow-up email plus a reusable scope guardrail</h2>
+    <p class="mission">Mission 01 · Proposal Engine</p>
+    <pre>Write:
+A) A follow-up email to send with the proposal. 3 subject lines, max 7 words each. Body max 140 words. Reference one specific thing the client said. Name the recommended option and why. One clear call to action with a [CONFIRM] date. No "just checking in".
+B) One paragraph I can reuse if the client asks for something out of scope: friendly, firm, offers a paid change option with the price as [CONFIRM].
+C) A 3-line internal note: biggest risk, what to say if they push on price, walk-away point as [CONFIRM].</pre>
+  </article>
+
+  <article class="card">
+    <h2><span class="num">5</span> Test an AI knowledge assistant before you trust it</h2>
+    <p class="mission">Mission 05 · Your Knowledge Copilot</p>
+    <pre>Answer these 10 questions using only my files. For each give: a confidence label, the answer in 2 sentences max, and a SOURCE line (file name and section).
+If the answer is not in my files, reply exactly: "Not in your documents."
+
+1. [question you already know the answer to]
+2. ...
+10. [question]
+
+Pass mark: 9 of 10 correct, and both trap questions answered "Not in your documents."</pre>
+  </article>
+
+  <article class="card">
+    <h2><span class="num">6</span> Capture your own writing voice once</h2>
+    <p class="mission">Mission 03 · Authority Content Factory</p>
+    <pre>Below are 3 samples of my real writing. Produce a VOICE PROFILE I can save:
+1. Sentence length and rhythm, with an example.
+2. Words I use often, and words I would never use.
+3. How I open and close.
+4. Formality from 1 to 5.
+5. Things that would sound fake for me.
+6. A 60-word paragraph about my work in my voice, so I can check you got it.
+
+SAMPLES:
+[sample 1]
+---
+[sample 2]
+---
+[sample 3]</pre>
+  </article>
+
+  <p class="legal">STATIC FIRE 60 is an independent product. Works with Claude and other AI chats. Not affiliated with Anthropic. Free to use and share in full, with this page attached. Always review AI output before sending it to a client.</p>
+  <p class="next"><a href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=pdf&amp;utm_medium=card&amp;utm_campaign=card-next-step">Next step: the full STATIC FIRE 60 guide, $39 until Dec 31 →</a></p>
+</section>
+
+<section class="page">
+  <p class="kicker">STATIC FIRE 60</p>
+  <h2 class="page-title">Your next step</h2>
+  <p class="lead">The free card gives you 6 single prompts. The full guide turns them into working systems.</p>
+  <ul class="inside">
+    <li><b>00 START HERE:</b> setup guide.</li>
+    <li><b>Mission 01 · Client Proposal &amp; Scope Engine</b></li>
+    <li><b>Mission 02 · Inbox &amp; Weekly Ops Command Center</b></li>
+    <li><b>Mission 03 · Authority Content &amp; Lead Magnet Factory</b></li>
+    <li><b>Mission 04 · Meeting-to-Action Pipeline</b></li>
+    <li><b>Mission 05 · Your Knowledge Copilot</b></li>
+  </ul>
+  <p class="includes">Each mission includes system instructions, prompts in order, a sample input and a verify checklist.</p>
+  <p class="price"><b>Year-End Offer:</b> $39 instead of $129 until Dec 31, 2026. 14-day refund.</p>
+  <p><a class="btn" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=pdf&amp;utm_medium=card&amp;utm_campaign=card-next-step">Open the full STATIC FIRE 60 guide →</a></p>
+  <p class="compat">Works with Claude and other AI chats. Not affiliated with Anthropic.</p>
+  <p class="next"><a href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=pdf&amp;utm_medium=card&amp;utm_campaign=card-next-step">Next step: the full STATIC FIRE 60 guide, $39 until Dec 31 →</a></p>
+</section>
+
+</body>
+</html>
