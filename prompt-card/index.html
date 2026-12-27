@@ -44,7 +44,15 @@
     <p class="eyebrow"><span class="dot dot-orange"></span>STATIC FIRE 60 · FREE PDF</p>
     <h1 id="cardTitle">The Prompt Card</h1>
     <p class="lede">6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 3-page PDF. No signup needed.</p>
-    <a class="btn btn-primary btn-download" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v3/STATIC-FIRE-60-Prompt-Card.pdf">Download the free PDF</a>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-download" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v4/STATIC-FIRE-60-Prompt-Card.pdf">Download the free PDF</a>
+      <a class="btn btn-primary btn-buy" id="buyGuide" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get all 10 missions, $39 (Year-End Offer until Dec 31, regular $129)</a>
+    </div>
+    <p class="buy-note">10 guided missions, copy-paste prompts, sample inputs and checklists. Works with any AI chat. 14-day refund.</p>
+    <div class="after-download" id="afterDownload" hidden>
+      <p>Your card is downloading. Want the full system?</p>
+      <a class="btn btn-primary btn-buy" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get all 10 missions, $39 (Year-End Offer until Dec 31, regular $129)</a>
+    </div>
     <p class="guide-nudge"><a href="#inside">Want the full workflows these prompts come from? See what's inside the $39 guide</a></p>
     <p class="download-note">One tap. The 3-page PDF opens or saves on your phone. No email required.</p>
     <p class="email-optional">Want the next prompts by email? (optional) <a href="https://claudestepbystep.gumroad.com/subscribe" target="_blank" rel="noopener">Subscribe on Gumroad</a></p>
@@ -132,6 +140,13 @@ RAW NOTES:
 </footer>
 <script>
 (function () {
+  var downloadBtn = document.getElementById("downloadPdf");
+  var afterDownload = document.getElementById("afterDownload");
+  if (downloadBtn && afterDownload) {
+    downloadBtn.addEventListener("click", function () {
+      afterDownload.hidden = false;
+    });
+  }
   var btn = document.getElementById("copySample");
   var pre = document.getElementById("samplePrompt");
   if (!btn || !pre) return;
