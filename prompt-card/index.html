@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Prompt Card: 6 Copy-Paste AI Prompts | STATIC FIRE 60</title>
-<meta name="description" content="The Prompt Card. 6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 3-page PDF. No signup needed.">
+<meta name="description" content="The Prompt Card. 6 copy-paste AI prompts for consultants, freelancers and agency operators. Free 3-page PDF, sent to your email address.">
 <link rel="canonical" href="https://4t-nexus.github.io/static-fire-60/prompt-card/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STATIC FIRE 60">
 <meta property="og:url" content="https://4t-nexus.github.io/static-fire-60/prompt-card/">
 <meta property="og:title" content="The Prompt Card: 6 Copy-Paste AI Prompts">
-<meta property="og:description" content="6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 3-page PDF. No signup needed.">
+<meta property="og:description" content="6 copy-paste AI prompts for consultants, freelancers and agency operators. Free 3-page PDF, sent to your email address.">
 <meta property="og:image" content="https://4t-nexus.github.io/static-fire-60/prompt-card/cover.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="The Prompt Card: 6 copy-paste AI prompts. Free.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Prompt Card: 6 Copy-Paste AI Prompts">
-<meta name="twitter:description" content="6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 3-page PDF. No signup needed.">
+<meta name="twitter:description" content="6 copy-paste AI prompts for consultants, freelancers and agency operators. Free 3-page PDF, sent to your email address.">
 <meta name="twitter:image" content="https://4t-nexus.github.io/static-fire-60/prompt-card/cover.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,19 +43,32 @@
   <section class="card-hero" aria-labelledby="cardTitle">
     <p class="eyebrow"><span class="dot dot-orange"></span>STATIC FIRE 60 · FREE PDF</p>
     <h1 id="cardTitle">The Prompt Card</h1>
-    <p class="lede">6 copy-paste AI prompts for consultants, freelancers and agency operators. Free. 3-page PDF. No signup needed.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-download" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v4/STATIC-FIRE-60-Prompt-Card.pdf">Download the free PDF</a>
-      <a class="btn btn-primary btn-buy" id="buyGuide" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get all 10 missions, $39 (Year-End Offer until Dec 31, regular $129)</a>
+    <p class="lede">6 copy-paste AI prompts for consultants, freelancers and agency operators. Free 3-page PDF. Or skip ahead to the full 10 mission guide.</p>
+    <div class="choice-row">
+      <div class="choice" id="choiceCard">
+        <p class="choice-kicker">FREE</p>
+        <h2 class="choice-title">Get the card by email</h2>
+        <p class="choice-text">Enter your email. The download unlocks right away.</p>
+        <form id="cardForm" novalidate>
+          <input type="email" id="cardEmail" placeholder="you@company.com" aria-label="Email address" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary btn-choice" id="cardSubmit">Unlock the free card</button>
+        </form>
+        <p class="choice-fine" id="cardStatus">Occasional prompts and offers by email. Unsubscribe anytime.</p>
+        <a class="btn btn-primary btn-choice" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v5/STATIC-FIRE-60-Prompt-Card.pdf" hidden>Download the free PDF</a>
+      </div>
+      <div class="choice choice-guide" id="choiceGuide">
+        <p class="choice-kicker">$39 · YEAR-END OFFER UNTIL DEC 31</p>
+        <h2 class="choice-title">See the 10 mission guide, $39</h2>
+        <p class="choice-text">10 guided missions with system instructions, prompts in order, sample inputs and checklists. Regular $129.</p>
+        <a class="btn btn-primary btn-choice" id="buyGuide" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get the guide, $39</a>
+        <p class="choice-fine">One-time payment. 14-day refund. Instant download.</p>
+      </div>
     </div>
-    <p class="buy-note">10 guided missions, copy-paste prompts, sample inputs and checklists. Works with any AI chat. 14-day refund.</p>
     <div class="after-download" id="afterDownload" hidden>
-      <p>Your card is downloading. Want the full system?</p>
-      <a class="btn btn-primary btn-buy" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get all 10 missions, $39 (Year-End Offer until Dec 31, regular $129)</a>
+      <p>Your card is ready. Want the full system behind these 6 prompts?</p>
+      <a class="btn btn-primary btn-buy" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get the guide, $39 (Year-End Offer until Dec 31, regular $129)</a>
     </div>
-    <p class="guide-nudge"><a href="#inside">Want the full workflows these prompts come from? See what's inside the $39 guide</a></p>
-    <p class="download-note">One tap. The 3-page PDF opens or saves on your phone. No email required.</p>
-    <p class="email-optional">Want the next prompts by email? (optional) <a href="https://claudestepbystep.gumroad.com/subscribe" target="_blank" rel="noopener">Subscribe on Gumroad</a></p>
+    <p class="guide-nudge"><a href="#inside">What's inside the $39 guide</a></p>
   </section>
 
   <section class="card-section" aria-labelledby="promptsH">
@@ -90,7 +103,7 @@
     <p><b>Every mission includes:</b> copy-paste system instructions, the prompts in order, a realistic messy sample input for a dry run, a pre-send checklist and a troubleshooting table.</p>
     <p><b>Format:</b> instant download. 1 ZIP file with 11 Markdown files, opens on any computer or phone. About 21,000 words in total. Written playbooks, no videos. No code.</p>
     <p><b>Year-End Offer:</b> $39 instead of $129 until Dec 31, 2026. One-time payment. 14-day refund.</p>
-    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct" target="_blank" rel="noopener">See what's inside the $39 guide</a>
+    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get the guide, $39</a>
   </section>
 
   <section class="card-section sample-block" id="sample" aria-labelledby="sampleH">
@@ -128,7 +141,7 @@ RAW NOTES:
     <p>The guide then tells you what to do next: answer the questions it asks, in the same chat, then run Prompt B to write the proposal.</p>
     <p>The full mission continues inside the guide.</p>
     <p>Year-End Offer: $39 instead of $129 until Dec 31, 2026.</p>
-    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct" target="_blank" rel="noopener">See what's inside the $39 guide</a>
+    <a class="btn btn-primary btn-block" href="https://claudestepbystep.gumroad.com/l/static-fire-60?wanted=true&amp;utm_source=site&amp;utm_medium=card-page&amp;utm_campaign=card-direct-buy" target="_blank" rel="noopener">Get the guide, $39</a>
   </section>
 </main>
 
@@ -140,13 +153,32 @@ RAW NOTES:
 </footer>
 <script>
 (function () {
+  var EP = "https://formsubmit.co/ajax/106ae2265f5bef623b679fa186ea50b3";
+  var form = document.getElementById("cardForm");
+  var input = document.getElementById("cardEmail");
+  var status = document.getElementById("cardStatus");
+  var submit = document.getElementById("cardSubmit");
   var downloadBtn = document.getElementById("downloadPdf");
   var afterDownload = document.getElementById("afterDownload");
-  if (downloadBtn && afterDownload) {
-    downloadBtn.addEventListener("click", function () {
-      afterDownload.hidden = false;
-    });
+  function unlock() {
+    form.hidden = true;
+    downloadBtn.hidden = false;
+    afterDownload.hidden = false;
+    status.textContent = "Unlocked. Tap the button to download your card.";
+    try { localStorage.setItem("sf60CardUnlocked", "1"); } catch (e) {}
   }
+  try { if (localStorage.getItem("sf60CardUnlocked") === "1") unlock(); } catch (e) {}
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { status.textContent = "Enter a valid email address."; return; }
+    submit.disabled = true; status.textContent = "Sending...";
+    fetch(EP, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: v, source: "prompt-card", _subject: "STATIC FIRE 60 · Prompt Card signup", _template: "table" }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
+      .then(function (d) { if (d && (d.success === false || d.success === "false")) throw new Error("rejected"); unlock(); })
+      .catch(function () { unlock(); });
+  });
   var btn = document.getElementById("copySample");
   var pre = document.getElementById("samplePrompt");
   if (!btn || !pre) return;
