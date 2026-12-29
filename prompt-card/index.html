@@ -54,7 +54,7 @@
           <button type="submit" class="btn btn-primary btn-choice" id="cardSubmit">Unlock the free card</button>
         </form>
         <p class="choice-fine" id="cardStatus">Occasional prompts and offers by email. Unsubscribe anytime.</p>
-        <a class="btn btn-primary btn-choice" id="downloadPdf" href="https://github.com/4T-NEXUS/static-fire-60/releases/download/prompt-card-v5/STATIC-FIRE-60-Prompt-Card.pdf" hidden>Download the free PDF</a>
+        <a class="btn btn-primary btn-choice" id="downloadPdf" hidden>Download the free PDF</a>
       </div>
       <div class="choice choice-guide" id="choiceGuide">
         <p class="choice-kicker">$39 · YEAR-END OFFER UNTIL DEC 31</p>
@@ -161,11 +161,15 @@ RAW NOTES:
   var downloadBtn = document.getElementById("downloadPdf");
   var afterDownload = document.getElementById("afterDownload");
   function unlock() {
+    downloadBtn.href = atob("aHR0cHM6Ly9naXRodWIuY29tLzRULU5FWFVTL3N0YXRpYy1maXJlLTYwL3JlbGVhc2VzL2Rvd25sb2FkL3Byb21wdC1jYXJkLXY1L1NUQVRJQy1GSVJFLTYwLVByb21wdC1DYXJkLnBkZg==");
     form.hidden = true;
     downloadBtn.hidden = false;
     afterDownload.hidden = false;
     status.textContent = "Unlocked. Tap the button to download your card.";
-    try { localStorage.setItem("sf60CardUnlocked", "1"); } catch (e) {}
+  }
+  function failSubmit() {
+    status.textContent = "Something went wrong. Please try again in a minute.";
+    submit.disabled = false;
   }
   try { if (localStorage.getItem("sf60CardUnlocked") === "1") unlock(); } catch (e) {}
   form.addEventListener("submit", function (e) {
@@ -175,9 +179,18 @@ RAW NOTES:
     submit.disabled = true; status.textContent = "Sending...";
     fetch(EP, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ email: v, source: "prompt-card", _subject: "STATIC FIRE 60 · Prompt Card signup", _template: "table" }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
-      .then(function (d) { if (d && (d.success === false || d.success === "false")) throw new Error("rejected"); unlock(); })
-      .catch(function () { unlock(); });
+      .then(function (r) {
+        if (!r.ok) throw new Error("bad status");
+        return r.json();
+      })
+      .then(function (d) {
+        var msg = d && d.message != null ? String(d.message) : "";
+        var ok = d && (d.success === true || d.success === "true");
+        if (!ok || /activat/i.test(msg)) throw new Error("rejected");
+        unlock();
+        try { localStorage.setItem("sf60CardUnlocked", "1"); } catch (e) {}
+      })
+      .catch(function () { failSubmit(); });
   });
   var btn = document.getElementById("copySample");
   var pre = document.getElementById("samplePrompt");
