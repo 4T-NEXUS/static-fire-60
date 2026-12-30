@@ -28,3 +28,14 @@
 .guides-home a{display:block;border:1px solid var(--line2);border-radius:var(--r);padding:10px 12px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px}
 .guides-home a:hover{border-color:var(--cyan)}
 @media(max-width:720px){.ba{grid-template-columns:1fr}.guide h1{font-size:27px}}
+
+/* guide offer box, Dec 30 draft */
+.guide-offer-box{margin:18px 0 10px;padding:22px;border:1px solid rgba(255,107,44,.55);border-radius:var(--r);background:linear-gradient(180deg,rgba(255,107,44,.08),rgba(14,18,27,.9))}
+.guide .guide-offer-box h2,.guide-offer-box h2{margin:10px 0 6px;font-family:var(--display);font-weight:600;font-size:22px}
+.guide-offer-box .gob-price{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px}
+.guide-offer-box .gob-now{font-family:var(--display);font-size:40px;font-weight:700;line-height:1;color:var(--text)}
+.guide-offer-box .gob-was{font-family:var(--mono);color:var(--dim);text-decoration:line-through;font-size:14px}
+.guide-offer-box .gob-deadline{margin:4px 0 14px}
+.guide-offer-box .fine{margin-top:12px;font-size:14px;color:var(--muted)}
+.guide-offer-box .btn-primary,.guide-offer-box .btn-primary:hover{color:#0b0d12;text-decoration:none}
+.guide-offer-home{max-width:780px;margin:26px auto 10px}
